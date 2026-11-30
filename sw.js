@@ -1,5 +1,5 @@
 // Turkistan Plot Plan - 앱 설치·오프라인용 (항상 최신본을 먼저 받고, 인터넷이 없으면 저장본을 보여준다)
-const C = 'tk-plotplan-20261130F';
+const C = 'tk-plotplan-20261201B';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
